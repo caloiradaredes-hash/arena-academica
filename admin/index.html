@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-PT"><head><meta charset="utf-8"><title>Administrador</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="../icone-192.png">
+<html lang="pt-PT"><head><meta charset="utf-8"><title>Arena Académica</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="../icone-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self';font-src 'self';connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884;form-action 'none';base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self';font-src 'self';connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884;frame-src 'self';form-action 'none';base-uri 'none'">
 <link rel="stylesheet" href="admin.css"></head><body>
-<header><button id="sair" aria-label="Voltar ao jogo">‹</button><h1>Administrador</h1><button id="tranca" class="s" hidden>Trancar</button></header>
+<header><button id="sair" aria-label="Voltar ao jogo">‹</button><h1>Arena Académica</h1><button id="tranca" class="s" hidden>Trancar</button></header>
 <p id="diz" role="status" hidden></p>
 <section id="fora"><h2 id="ft">A abrir...</h2><p id="fp"></p><div id="fc" hidden><b>Impressão da chave: <span id="fm"></span></b><div class="r"><button id="mandar" hidden></button><button id="copiar">Copiar o código</button></div></div><div id="fse" hidden><label for="sen">Palavra-passe</label><input id="sen" type="password" autocapitalize="off" spellcheck="false" maxlength="100"><div id="se2" hidden><label for="sen2">Repete a palavra-passe</label><input id="sen2" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength="100"></div></div><button id="faz" class="g" hidden></button><button id="apg" class="s" hidden>Apagar a chave deste aparelho</button></section>
-<nav id="abas" hidden><button data-a="msg">Mensagens</button><button data-a="cartas">Cartas</button><button data-a="versoes">Versões</button></nav>
+<nav id="abas" hidden><button data-a="msg">Mensagens</button><button data-a="cartas">Cartas</button><button data-a="versoes">Versões</button><button data-a="testes">Testes</button></nav>
 <main id="dentro" hidden>
 <section id="msg"><article><label for="aviso">Aviso para todos</label><textarea id="aviso" maxlength="200" rows="3" placeholder="Ex.: Hoje às 22h há torneio na sala ERSC!"></textarea><small>Aparece a cada um quando abrir o jogo, na app e no site. Deixa vazio para o tirar.</small></article>
 <article><b>Prenda para todos</b><div class="n" id="prenda"></div><small id="prs"></small></article>
@@ -17,6 +17,7 @@
 <section id="claude" hidden><article id="cch"><b>Fala com o Claude aqui dentro</b><p>Pede por palavras tuas, por exemplo "o Patrão está forte de mais". O Claude propõe e tu decides: ele não consegue enviar nada sozinho.</p><p>Para isso precisas de uma chave da API do Claude, que se paga à parte da subscrição. Cria-a em platform.claude.com e põe lá um limite de gastos. Fica cifrada no cofre deste telemóvel.</p><label for="ck">Chave da API</label><input id="ck" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-..."><button id="cg">Guardar no cofre</button></article>
 <div id="conv" aria-live="polite"></div><div class="r" id="cr"><textarea id="ct" rows="2" maxlength="1500" placeholder="Escreve ao Claude..." aria-label="Mensagem para o Claude"></textarea><button id="ce">Enviar</button></div>
 <article><b>Queres mais do que ajustes?</b><small>Personagens, mapas e modos novos fazem-se na conversa do Claude, onde o jogo é construído e testado.</small><button id="cc" class="s">Copiar o pedido e abrir o Claude</button><button id="cx" class="s" hidden>Apagar a chave deste telemóvel</button></article></section>
+<section id="testes" hidden></section>
 </main>
 <footer id="pe" hidden><span id="pt"></span><button id="env" class="g">Enviar</button></footer>
 <div id="conf" hidden role="dialog" aria-modal="true" aria-labelledby="cft"><div><h2 id="cft">Enviar para todos?</h2><ul id="cl"></ul><div class="r"><button id="cn" class="s">Ainda não</button><button id="cs" class="g">Enviar</button></div></div></div>
