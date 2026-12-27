@@ -1,0 +1,50 @@
+{
+ "name": "Arena Académica",
+ "short_name": "Arena",
+ "description": "Tower rush de praxe em Viana do Castelo",
+ "lang": "pt-PT",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "categories": [
+  "games"
+ ],
+ "screenshots": [
+  {
+   "src": "captura-1.jpg",
+   "sizes": "780x1520",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Menu"
+  },
+  {
+   "src": "captura-2.jpg",
+   "sizes": "780x1520",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Uma partida"
+  }
+ ],
+ "background_color": "#14113a",
+ "theme_color": "#14113a",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
