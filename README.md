@@ -7,4 +7,4 @@ Jogo de cartas em tempo real, feito para um grupo de amigos, sem fins comerciais
 
 A conta pode ser a mesma na app e no site: liga os dois no teu perfil.
 
-Versão atual: 3.5
+Versão atual: 3.6
