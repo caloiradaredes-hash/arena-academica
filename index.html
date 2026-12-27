@@ -57,6 +57,10 @@ div#inv{top:calc(10px + var(--st))}button#inst{top:calc(62px + var(--st))}div#to
 #versao{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 6px;width:100%}#versao p{margin:0;font-weight:900}#versao .alt{flex:none}
 #passa{display:grid;gap:8px;background:#fff;border-radius:12px;padding:12px;margin:6px 0 10px;font-weight:900}#passa i{height:12px;border-radius:6px;background:#d8dfeb;overflow:hidden;display:block}#passa u{display:block;height:100%;background:#2676d9;width:0;border-radius:6px}#passa [hidden]{display:none}
 
+#avs{position:fixed;z-index:4;top:calc(66px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),480px);display:flex;align-items:flex-start;gap:8px;background:linear-gradient(#ffe27a,#ffb01f);color:#40210a;border-radius:16px;padding:12px 8px 12px 16px;box-shadow:inset 0 2px 0 #fff3bd,0 5px 0 #b5620a,0 12px 30px #0c0a2699;font-weight:700;text-align:left}#avs p{margin:0;flex:1;white-space:pre-line;line-height:1.35;overflow-wrap:anywhere;padding:5px 0}#avs button{flex:none;width:44px;height:44px;margin:-6px 0;padding:0;border-radius:12px;background:none;box-shadow:none;color:#40210a;font-size:28px;line-height:1}
+nav#tabs.seis{grid-template-columns:repeat(6,minmax(0,110px))}nav#tabs.sete{grid-template-columns:repeat(7,minmax(0,100px))}nav#tabs.sete button{font-size:11.5px}@media(max-width:380px){nav#tabs.sete svg{width:28px;height:28px}nav#tabs.sete button{font-size:10.5px}}
+#fiok{font:900 40px/1.1 var(--disp);letter-spacing:.06em;color:#ffe27a;text-align:center;user-select:text;-webkit-user-select:text}#fio small{text-align:center}
+
 #bg{position:fixed;inset:0;width:100%;height:100%}
 #stage{position:relative;width:var(--w,360px);height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:4px 0}
 #bar{display:flex;align-items:center;gap:8px;height:40px}#bar button{height:40px;min-height:40px}
@@ -589,7 +593,7 @@ try{const old=JSON.parse(localStorage.getItem('arena-academica')||'{}');Object.a
  if(old.wins&&old.tr==null){t.tr=novaTr(t.wins[0]+t.wins[1]*2+t.wins[2]*3+t.on*2);t.ar=Math.min(ANT.length-1,t.tr/ARN|0);t.own=t.deck.filter(k=>!FREE.includes(k))}Object.assign(save,t);ACC=readAcc(JSON.parse(localStorage.getItem('arena-contas')||'null'))}catch(e){}
 const has=k=>FREE.includes(k)||save.own.includes(k),lvl=k=>save.lvl[k]||1,towerLv=()=>save.tw||1;
 const progress=()=>Object.fromEntries(PF.map(k=>[k,save[k]]));let lastP=JSON.stringify({...progress(),upd:0});
-const store=()=>{const j=JSON.stringify({...progress(),upd:0});if(j!=lastP){lastP=j;save.upd=Date.now()}const a=ACC.all[ACC.cur]||{n:'',pin:''},was=a.upd;ACC.all[ACC.cur]={n:a.n,pin:a.pin,...JSON.parse(JSON.stringify(progress()))};try{localStorage.setItem('arena-academica',JSON.stringify(save));localStorage.setItem('arena-contas',JSON.stringify(ACC))}catch(e){}if(ACC.cur&&was!=save.upd)cloudPush()};
+let DEV=0;const store=()=>{if(DEV)return;const j=JSON.stringify({...progress(),upd:0});if(j!=lastP){lastP=j;save.upd=Date.now()}const a=ACC.all[ACC.cur]||{n:'',pin:''},was=a.upd;ACC.all[ACC.cur]={n:a.n,pin:a.pin,...JSON.parse(JSON.stringify(progress()))};try{localStorage.setItem('arena-academica',JSON.stringify(save));localStorage.setItem('arena-contas',JSON.stringify(ACC))}catch(e){}if(ACC.cur&&was!=save.upd)cloudPush()};
 const nameOf=k=>save.names[k]||CARDS[k].n;
 /* ---------- desenho das personagens ---------- */
 const LOOK={
@@ -1536,7 +1540,7 @@ function grGot(k,i,o,ret){if(k=='t')return lgGot(o);if(k=='o'){const s=int(o.s,-
 const seenOn=i=>{const q=GR.on[i];return q&&q.s>=0&&Date.now()-q.t<75000?q:null};
 async function grGo(){if(GR.n||GR.busy||!GRP()||document.hidden)return;GR.busy=1;const id=lgId(),n=await window.sala.grupo(window.LIGA_K,id,grGot).catch(()=>null);GR.busy=0;if(!n)return;GR.n=n;GR.id=id;GR.t0=0}
 const grEnd=()=>{if(GR.n){if(GR.id&&GR.t0)GR.n.say('o',GR.id,{i:GR.id,s:-1,v:VER,t:Date.now()});GR.n.close()}GR.n=null;GR.t0=0;GR.hs=-9};
-function grTick(){if(document.hidden){if(GR.n&&++GR.hid>20)grEnd();return}GR.hid=0;if(GR.n&&GR.id!=lgId())grEnd();if(!GR.n)return grGo();const now=Date.now(),n=GR.n;if(!n.on()){GR.t0=0;return}
+function grTick(){if(DEV){if(GR.n)grEnd();return}if(document.hidden){if(GR.n&&++GR.hid>20)grEnd();return}GR.hid=0;if(GR.n&&GR.id!=lgId())grEnd();if(!GR.n)return grGo();const now=Date.now(),n=GR.n;if(!n.on()){GR.t0=0;return}
  if(!GR.t0){GR.t0=now;GR.hs=-9;for(const f of save.am)if(f.s!=3)amSay(f);if(mode=='liga')liga();amUI()}
  lgMine();if(now-GR.t0>2500)for(const e of Object.values(LG.all))n.put(e);const s=busyNow()?1:0;if(GR.id&&(s!=GR.hs||now-GR.hb>25000)){GR.hs=s;GR.hb=now;n.say('o',GR.id,{i:GR.id,s,v:VER,t:now})}cvTick(now);if(mode=='amigos'&&now-(GR.ui||0)>8000){GR.ui=now;amUI()}}
 setTimeout(()=>{grTick();setInterval(grTick,1000)},2500);addEventListener('pagehide',grEnd);
@@ -2734,13 +2738,78 @@ if(nat){window.arenaIdle=()=>mode=='menu'&&!online()&&!N.room;if(nat.ready)nat.r
 /* com o launcher novo, a conta cria-se logo lá, por isso o jogo não abre a perguntar por ela; o perfil abre sempre aqui dentro */
 let launch2=false;try{launch2=!!nat&&!!nat.update&&localStorage.getItem('arena-launcher')=='2'}catch(e){}
 if(launch2&&mode=='conta')show('menu');
-if(nat&&nat.code){const vc=+nat.code(),row=document.createElement('div'),b=document.createElement('button'),t=document.createElement('p');row.id='versao';b.className='alt';b.id='atual';b.textContent='Abrir o launcher';t.textContent='Versão '+nat.version();b.onclick=()=>nat.update(false);row.append(t,b);$('conta').append(row);
- const orders=()=>{let o={};try{o=JSON.parse(nat.orders()||'{}')}catch(e){}ORD=o;AJ=o.cartas||null;natOn(o.natal!==0);if(!online())adj(AJ);words();deck();return o};
- const gift=o=>{const p=o.prenda;if(!p||!p.id)return'';let had=[];try{had=JSON.parse(localStorage.getItem('arena-prendas')||'[]')}catch(e){}if(had.includes(p.id))return'';had.push(p.id);try{localStorage.setItem('arena-prendas',JSON.stringify(had.slice(-40)))}catch(e){return''}const g={};for(const[k,m]of[['ins',50],['apt',100],['tr',150]])g[k]=int(p[k],0,m);gain(g);store();meBar();const l=['ins','apt','tr'].filter(k=>g[k]).map(k=>g[k]+' '+COIN[k][g[k]==1?0:1]);return'Chegou uma prenda: '+l.join(', ').replace(/, ([^,]*)$/,' e $1')+'!'};
- const news=()=>{const o=orders(),g=gift(o);if(g)toast(g)};news();
+const rodape=(tx,bt,f)=>{const row=document.createElement('div'),b=document.createElement('button'),t=document.createElement('p');row.id='versao';b.className='alt';b.id='atual';b.textContent=bt;t.textContent=tx;b.onclick=f;row.append(t,b);$('conta').append(row);return t};
+/* ---------- a mesma conta na app e no site ----------
+   Cada aparelho só escreve as suas próprias contas (quanto ganhou e gastou desde que se ligaram); o total é a soma de todos, por isso
+   jogar nos dois ao mesmo tempo, ou sem internet, não apaga nada. Baralho, nome e missões: fica o mais recente. Cartas e níveis: ficam os melhores. */
+const FK='arena-fio',FNUM=['ins','apt','tr','on','loss'],FREG=['deck','map','who','mi','mw','names','fm'],FMAX=['rec','nat','tw','ar'],FS=x=>JSON.stringify(x);
+let FIO={};try{FIO=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){}
+const fioRnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join(''),fioSave=()=>{try{localStorage.setItem(FK,FS(FIO))}catch(e){}},fioMe=()=>typeof DEV!='undefined'&&DEV?null:FIO[ACC.cur]||null;
+/* o que há para somar numa conta */
+const fioNum=s=>{const o={};for(const k of FNUM)o[k]=s[k]|0;[0,1,2].forEach(i=>o['w'+i]=s.wins[i]|0);[0,1,2,3].forEach(i=>o['b'+i]=s.box[i]|0);o.c=Math.max(0,s.cy-MARK)*CROWNS+(s.cr|0);if(s.lg[0]){o['l'+s.lg[0]+'p']=s.lg[1];o['l'+s.lg[0]+'g']=s.lg[2]}return o};
+const fioFoto=(s,n)=>JSON.parse(FS({num:fioNum(s),reg:Object.fromEntries(FREG.map(k=>[k,s[k]??null])),am:Object.fromEntries(s.am.map(f=>[f.i,f])),n}));
+const fioNovo=(id,s)=>{const t=Date.now(),a=ACC.all[id]||{};return{v:1,o:fioNum(s),d:{},r:{...Object.fromEntries(FREG.map(k=>[k,[t,s[k]??null]])),n:[t,a.n||''],pin:[t,a.pin||''],lq:[t,[s.lg[0],s.lg[3]]]},x:Object.fromEntries(FMAX.map(k=>[k,s[k]|0])),own:[...s.own],lvl:{...s.lvl},cp:s.cp||'',am:Object.fromEntries(s.am.map(f=>[f.i,[t,f]])),pr:fioPr()}};
+const fioPr=()=>{try{return JSON.parse(localStorage.getItem('arena-prendas')||'[]').filter(Number.isFinite).slice(-40)}catch(e){return[]}};
+const fioOr=(a,b)=>Array.from({length:Math.max(a.length,b.length)},(_,i)=>(+a[i]||0)|(+b[i]||0)).join('');
+/* junta o que mudou aqui desde a última vez */
+function fioJunta(f,s,n){const D=f.doc,L=f.last,now=fioFoto(s,n),me=D.d[f.dev]||(D.d[f.dev]={n:0,v:{}});let ch=false;const t=k=>Math.max(Date.now(),(D.r[k]?.[0]||0)+1);
+ for(const k in now.num){const d=now.num[k]-(L.num[k]||0);if(d){me.v[k]=(me.v[k]||0)+d;ch=true}}
+ for(const k of FREG)if(FS(now.reg[k])!=FS(L.reg[k])){D.r[k]=[t(k),now.reg[k]];ch=true}if(n&&n!=L.n){D.r.n=[t('n'),n];ch=true}
+ for(const i in now.am)if(FS(now.am[i])!=FS(L.am[i])){D.am[i]=[Math.max(Date.now(),(D.am[i]?.[0]||0)+1),now.am[i]];ch=true}for(const i in L.am)if(!now.am[i]){D.am[i]=[Math.max(Date.now(),(D.am[i]?.[0]||0)+1),0];ch=true}
+ for(const k of FMAX)if((s[k]|0)>(D.x[k]|0)){D.x[k]=s[k]|0;ch=true}for(const k of s.own)if(!D.own.includes(k)){D.own.push(k);ch=true}for(const k in s.lvl)if(s.lvl[k]>(D.lvl[k]||1)){D.lvl[k]=s.lvl[k];ch=true}
+ const c=fioOr(D.cp,s.cp||'');if(c!=D.cp){D.cp=c;ch=true}for(const i of fioPr())if(!D.pr.includes(i)){D.pr.push(i);ch=true}
+ if(ch){me.n++;const w=week();for(const k in me.v){const m=/^l(\d+)[pg]$/.exec(k);if(m&&+m[1]<w-1)delete me.v[k]}}f.last=now;return ch}
+/* o que chega de fora entra só se tiver a forma certa */
+const fioLe=o=>{try{if(!o||o.v!==1||typeof o.o!='object'||typeof o.d!='object'||Object.keys(o.d).length>40||!Array.isArray(o.own)||!Array.isArray(o.pr)||typeof o.cp!='string')return null;for(const d of Object.values(o.d)){if(!Number.isSafeInteger(d.n)||typeof d.v!='object')return null;for(const k in d.v)if(!Number.isFinite(d.v[k]))return null}for(const k in o.r)if(!Array.isArray(o.r[k])||!(o.r[k][0]<Date.now()+864e5))return null;for(const k in o.am)if(!Array.isArray(o.am[k]))return null;if(typeof o.x!='object'||typeof o.lvl!='object')return null;return o}catch(e){return null}};
+function fioUne(D,R){const mais=(a,b)=>!a||b[0]>a[0]||b[0]==a[0]&&FS(b[1])>FS(a[1]);for(const i in R.d)if(!D.d[i]||R.d[i].n>D.d[i].n)D.d[i]=R.d[i];for(const k in R.r)if(mais(D.r[k],R.r[k]))D.r[k]=R.r[k];for(const i in R.am)if(mais(D.am[i],R.am[i]))D.am[i]=R.am[i];
+ for(const k in R.x)D.x[k]=Math.max(D.x[k]|0,R.x[k]|0);D.own=[...new Set([...D.own,...R.own])];for(const k in R.lvl)D.lvl[k]=Math.max(D.lvl[k]||1,R.lvl[k]|0);D.cp=fioOr(D.cp,R.cp);D.pr=[...new Set([...D.pr,...R.pr])].filter(Number.isFinite).sort((a,b)=>a-b).slice(-40)}
+const fioCan=x=>Array.isArray(x)?x.map(fioCan):x&&typeof x=='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,fioCan(x[k])])):x,fioIgual=(a,b)=>{const n=o=>FS(fioCan({...o,own:[...o.own].sort(),pr:[...o.pr].sort((x,y)=>x-y)}));return n(a)==n(b)};
+/* do documento para a conta */
+function fioConta(D,was){const v=k=>Math.max(0,(D.o[k]||0)+Object.values(D.d).reduce((a,d)=>a+(d.v[k]||0),0)),r=k=>D.r[k]?.[1],w=week(),c=v('c'),lq=r('lq')||[0,0],o={...was};for(const k of FNUM)o[k]=v(k);o.wins=[v('w0'),v('w1'),v('w2')];o.box=[v('b0'),v('b1'),v('b2'),v('b3')];o.cy=MARK+Math.floor(c/CROWNS);o.cr=c%CROWNS;o.lg=[w,v('l'+w+'p'),v('l'+w+'g'),v('l'+(w-1)+'p')||(lq[0]==w?lq[1]:0)];
+ for(const k of FREG)if(r(k)!=null)o[k]=r(k);for(const k of FMAX)o[k]=D.x[k]|0;o.own=D.own;o.lvl=D.lvl;o.cp=D.cp;o.am=Object.values(D.am).map(a=>a[1]).filter(Boolean);return tidy({...o,upd:Date.now()})}
+function fioAplica(){const f=fioMe();if(!f||!f.sujo)return;if(busyNow()||!$('loot').hidden)return;const id=ACC.cur,a=ACC.all[id];if(fioJunta(f,save,a.n))fioPoe();f.sujo=0;const t=fioConta(f.doc,progress());a.n=accName(f.doc.r.n?.[1])||a.n;a.pin=f.doc.r.pin?.[1]||a.pin||'';Object.assign(save,t);save.nick=a.n;if(f.doc.pr.length)try{localStorage.setItem('arena-prendas',FS([...new Set([...fioPr(),...f.doc.pr])].slice(-40)))}catch(e){}
+ lastP=FS({...progress(),upd:0});ACC.all[id].upd=save.upd;store();f.last=fioFoto(save,a.n);fioSave();adj(AJ);words();deck();meBar();mode=='conta'?conta($('ast').textContent):({menu,baus,maps,modos,camp,liga})[mode]?.()}
+/* ligação. As prendas do administrador esperam pela primeira, para não saírem duas vezes na mesma conta */
+const fioLig=()=>{const p=!FC.lig;FC.lig=Date.now();if(p)setTimeout(()=>{fioAplica();novOrd()},50)},fioEspera=()=>!!fioMe()&&!FC.lig;
+const FC={n:null,id:'',t:0,ab:0,lig:0,par:null};
+const fioPoe=()=>{clearTimeout(FC.t);FC.t=setTimeout(()=>{const f=fioMe();if(f&&FC.n&&FC.id==ACC.cur&&FC.n.on())FC.n.put(f.doc)},900)};
+const cloud1=cloudPush;cloudPush=()=>{cloud1();const f=fioMe();if(f&&fioJunta(f,save,ACC.all[ACC.cur].n)){fioSave();fioPoe()}};
+const fioFecha=()=>{if(FC.n)FC.n.close();FC.n=null;FC.id='';FC.lig=0};
+async function fioTick(){const f=fioMe();if(FC.n&&(FC.id!=ACC.cur||!f))fioFecha();if(!f)return;if(document.hidden){if(FC.n&&++FC.hid>8)fioFecha();return}FC.hid=0;
+ if(!FC.n&&!FC.ab&&window.sala?.fio){FC.ab=1;const id=ACC.cur;if(fioJunta(f,save,ACC.all[id].n))fioSave();const n=await sala.fio(f.s,o=>{const q=FIO[id],R=fioLe(o);if(!q||!R||typeof DEV!='undefined'&&DEV)return;if(id==ACC.cur)fioJunta(q,save,ACC.all[id].n);const antes=FS(fioCan(q.doc));fioUne(q.doc,R);if(FS(fioCan(q.doc))!=antes)q.sujo=1;fioSave();fioLig();if(!fioIgual(q.doc,R))fioPoe();fioAplica();if(mode=='conta')where()},()=>FIO[id]?.doc).catch(()=>null);FC.ab=0;if(!n)return;if(ACC.cur!=id||fioMe()?.s!=f.s)return n.close();FC.n=n;FC.id=id}
+ if(FC.n?.visto()&&!FC.lig){fioLig();if(mode=='conta')where()}for(const i in FIO)if(!ACC.all[i]&&FC.par?.id!=i){delete FIO[i];fioSave()}if(f.sujo)fioAplica()}
+setInterval(fioTick,700);
+/* ligar outro aparelho: um código de 8 letras, que serve durante 10 minutos */
+const fioLimpa=()=>{const p=FC.par;FC.par=null;if(p){clearTimeout(p.z);p.n.limpa();p.n.close()}try{localStorage.removeItem('arena-par')}catch(e){}};
+async function fioMostra(){if(!ACC.cur)return;if(!window.sala?.fio||!crypto.subtle)return conta('Este aparelho não consegue ligar contas.');fioLimpa();store();const id=ACC.cur;if(!FIO[id]){const doc=fioNovo(id,save);FIO[id]={s:fioRnd(24),dev:fioRnd(6),doc,last:fioFoto(save,ACC.all[id].n)};fioSave()}const f=FIO[id],k=fioRnd(8),P=$('fio');P.hidden=false;$('fiok').textContent=k.slice(0,4)+'-'+k.slice(4);$('fios').textContent='A preparar...';
+ const n=await sala.fio('par:'+k,o=>{if(o.ok&&FC.par?.k==k){fioLimpa();$('fio').hidden=true;conta('Ligado! '+(o.ap?'A app':'O site')+' e este aparelho têm agora a mesma conta.');tune([523,659,784])}},()=>({i:id,s:f.s,n:ACC.all[id].n,doc:FIO[id].doc,t:Date.now()})).catch(()=>null);if(!n)return $('fios').textContent='Não consegui chegar aos servidores. Vê se tens internet.';
+ FC.par={k,n,z:setTimeout(()=>{fioLimpa();$('fio').hidden=true;if(mode=='conta')conta('O código passou de prazo. Pede outro.')},6e5)};try{localStorage.setItem('arena-par',k)}catch(e){}const t0=Date.now(),w=setInterval(()=>{if(FC.par?.k!=k)return clearInterval(w);$('fios').textContent=n.visto()?'À espera do outro aparelho. O código serve durante '+Math.max(1,Math.ceil((6e5-Date.now()+t0)/6e4))+' min.':Date.now()-t0>9000?'Está difícil chegar aos servidores. Continuo a tentar...':'A preparar...'},400)}
+async function fioEntra(k){conta('A procurar a conta...');let hit=null;const n=await sala.fio('par:'+k,o=>{if(!hit&&o.i&&o.s)hit=o}).catch(()=>null);if(!n)return conta('Este aparelho não consegue ligar contas.');for(let i=0;i<48&&!hit;i++)await new Promise(r=>setTimeout(r,250));
+ const D=hit&&fioLe(hit.doc);if(!D||!/^[a-z0-9]{4,12}$/.test(hit.i)||!/^[A-Z0-9]{24}$/.test(hit.s)||!(Date.now()-hit.t<12e5)){n.close();return conta('Não encontrei esse código. Vê se está bem escrito e se o outro aparelho ainda o está a mostrar.')}
+ const id=hit.i,had=ACC.all[id];store();if(FIO[id]?.s!=hit.s){const f=FIO[id]={s:hit.s,dev:fioRnd(6),doc:D,last:null},v=fioConta(D,P0());f.last=fioFoto(v,accName(hit.n));let q=v;
+  /* se a mesma conta já cá estava, passada por código antigo, fica o melhor das duas */
+  if(had){const h=tidy(had),a=fioNum(h),b=fioNum(v);q={...v,own:[...new Set([...v.own,...h.own])],lvl:{...v.lvl},tw:Math.max(v.tw,h.tw),ar:Math.max(v.ar,h.ar),rec:Math.max(v.rec,h.rec),nat:Math.max(v.nat,h.nat),cp:fioOr(v.cp,h.cp),wins:v.wins.map((x,i)=>Math.max(x,h.wins[i])),box:v.box.map((x,i)=>Math.max(x,h.box[i]))};for(const k in h.lvl)q.lvl[k]=Math.max(q.lvl[k]||1,h.lvl[k]);for(const k of FNUM)q[k]=Math.max(a[k],b[k])}
+  ACC.all[id]={n:accName(hit.n)||'Conta',pin:D.r.pin?.[1]||'',...tidy(q),upd:Date.now()}}delete ACC.gone[id];if(D.pr.length)try{localStorage.setItem('arena-prendas',FS([...new Set([...fioPr(),...D.pr])].slice(-40)))}catch(e){}
+ if(ACC.cur==id){Object.assign(save,tidy(ACC.all[id]));lastP='';store()}else enterAcc(id);save.seen=1;store();cloudPush();fioSave();n.put({ok:1,ap:nat?1:0},false);setTimeout(()=>n.close(),1500);$('acode').value='';conta('Olá, '+ACC.all[id].n+'! Este aparelho e o outro têm agora a mesma conta.');meBar();tune([523,659,784])}
+/* perfil */
+{const b=document.createElement('button');b.className='go';b.id='afio';b.textContent=nat?'Usar também no site':'Usar também na app';b.onclick=()=>{wake();fioMostra()};$('acopy').before(b);$('acopy').textContent='Copiar conta';
+ const P=document.createElement('article');P.id='fio';P.hidden=true;P.innerHTML='<b>'+(nat?'No site':'Na app')+', abre o teu perfil (a tua cara, em cima) e escreve este código na caixa do fundo:</b><strong id="fiok"></strong><small id="fios" role="status"></small><button class="alt" id="fiox">Fechar</button>';$('acur').after(P);$('fiox').onclick=()=>{fioLimpa();P.hidden=true};
+ const u0=$('ause').onclick;$('ause').onclick=()=>{const k=$('acode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(k.length==8&&window.sala?.fio){wake();fioEntra(k)}else u0()};$('acode').onkeydown=e=>{if(e.key=='Enter')$('ause').click()};document.querySelector('label[for=acode]').textContent='Já tens conta noutro aparelho, na app ou no site? Escreve aqui o código que ele te mostra';$('acode').placeholder='Ex.: K7QP-2M9X'}
+const conta1=conta;conta=function(m){conta1(m);$('afio').hidden=!ACC.cur;if(!ACC.cur)$('fio').hidden=true};conta.more=0;
+where=function(){const f=fioMe(),n=f?Object.keys(f.doc.d).length:0;$('awh').textContent=!ACC.cur?'':!f?'Guardada só neste aparelho. Carrega em "'+$('afio').textContent+'" para teres a mesma conta nos dois.':FC.lig&&FC.n?.on()?'Ligada aos teus outros aparelhos. Está tudo em dia.':'Ligada aos teus outros aparelhos. À espera de internet para pôr tudo em dia.'};
+/* um código que ficou por apagar no servidor, se a página se fechou a meio */
+{let k='';try{k=localStorage.getItem('arena-par')||''}catch(e){}if(/^[A-Z0-9]{8}$/.test(k)&&window.sala?.fio)setTimeout(async()=>{if(FC.par)return;const n=await sala.fio('par:'+k,()=>{}).catch(()=>null);if(!n)return;setTimeout(()=>{if(n.on())try{if(localStorage.getItem('arena-par')==k)localStorage.removeItem('arena-par')}catch(e){}n.limpa();n.close()},4000)},6000);
+ const m=/^#conta=([A-Za-z0-9]{8})$/.exec(location.hash);if(m){try{history.replaceState(null,'',location.pathname)}catch(e){}show('conta');fioEntra(m[1].toUpperCase())}
+ try{const q=sessionStorage.getItem('arena-entra');if(q){sessionStorage.removeItem('arena-entra');show('conta');fioEntra(q)}}catch(e){}}
+
+/* ordens do administrador: na app vêm da ponte, no site vêm de ordens.js; em ambos a assinatura já foi confirmada */
+ const lerOrd=()=>{let o={};try{o=nat?JSON.parse(nat.orders()||'{}'):window.ORDENS?ORDENS.json():{}}catch(e){}ORD=o;AJ=o.cartas||null;natOn(o.natal!==0);if(!online())adj(AJ);words();deck();return o};
+ const darPr=o=>{const p=o.prenda;if(!p||!p.id||DEV||fioEspera())return'';let had=[];try{had=JSON.parse(localStorage.getItem('arena-prendas')||'[]')}catch(e){}if(had.includes(p.id))return'';had.push(p.id);try{localStorage.setItem('arena-prendas',JSON.stringify(had.slice(-40)))}catch(e){return''}const g={};for(const[k,m]of[['ins',50],['apt',100],['tr',150]])g[k]=int(p[k],0,m);gain(g);store();meBar();const l=['ins','apt','tr'].filter(k=>g[k]).map(k=>g[k]+' '+COIN[k][g[k]==1?0:1]);return'Chegou uma prenda: '+l.join(', ').replace(/, ([^,]*)$/,' e $1')+'!'};
+ const novOrd=()=>{const o=lerOrd(),g=darPr(o);if(g)toast(g)};
+if(nat&&nat.code){const vc=+nat.code();rodape('Versão '+nat.version(),'Abrir o launcher',()=>nat.update(false));novOrd();
  const cn=()=>+(ORD.n||0),up=document.createElement('div');up.id='passa';up.hidden=true;up.innerHTML='<span role="status"></span><i><u></u></i><button class="go" hidden>Entrar na versão nova</button>';$('who').before(up);up.lastChild.onclick=()=>nat.update(true);
  const line=(m,p)=>{up.hidden=!m;up.firstChild.textContent=m||'';up.children[1].hidden=p==null;up.querySelector('u').style.width=(p||0)+'%'};
- let room=null,stop=null,sent='',store_=null,opening=false;const got=()=>{news();if(room)put({aj:AJ})};
+ let room=null,stop=null,sent='',store_=null,opening=false;const got=()=>{novOrd();if(room)put({aj:AJ})};
  const ready=()=>{if(arenaIdle())return nat.update(true);line('Já tens a versão nova. Entra nela para jogares com a malta.');up.lastChild.hidden=false;toast('Já tens a versão nova. Quando voltares ao menu, entras nela.');const w=setInterval(()=>{if(arenaIdle()){clearInterval(w);nat.update(true)}},1500)};
  const busy=()=>online()&&!G.E,sala_=window.sala;
  setInterval(()=>{const r=N.room;if(r!==room){if(stop)stop();stop=null;room=r;line('');if(r&&r.onData){put({aj:AJ});stop=sala_.troca(nat,r,{orders:got,line,done:ready,busy:()=>busy()||!!sala_.baixa,name:id=>{const p=peer(id);return p?nick(p):''}})}}},500);
@@ -2750,6 +2819,16 @@ if(nat&&nat.code){const vc=+nat.code(),row=document.createElement('div'),b=docum
  let fonte0='',quieto=false;fetch('fonte.txt').then(r=>r.ok?r.text():'').then(t=>fonte0=t.trim()).catch(()=>{});
  const vai=async()=>{const f=ORD.fonte||fonte0;if(!f||quieto||document.hidden||busy()||!sala_||!sala_.procura)return;const r=await sala_.procura(nat,f,undefined,ORD.evitar||[]);if(r.nova){quieto=true;ready()}};if(sala_&&sala_.procura){setTimeout(vai,20000);setInterval(vai,6e5)}
  if(sala_&&sala_.armazem){setTimeout(depot,2500);setInterval(depot,30000);document.addEventListener('visibilitychange',()=>setTimeout(depot,400))}}
+/* no site: aviso no menu, ordens do administrador, entrada da administração e versões novas sem fazer nada */
+if(!nat&&location.protocol!='file:'){const vt=rodape('','Administrador',()=>location.href='admin/'),av=document.createElement('div');av.id='avs';av.hidden=true;av.innerHTML='<p role="status"></p><button aria-label="Fechar o aviso">×</button>';document.body.append(av);
+ let chefe=false;try{chefe=localStorage.getItem('arena-chefe')=='1'}catch(e){}if(chefe){const b=document.createElement('button');b.id='t-admin';b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 14v-3.500a6 6 0 0 1 12 0V14" fill="none" stroke="#100d2e" stroke-width="6"/><path d="M10 14v-3.500a6 6 0 0 1 12 0V14" fill="none" stroke="#e9f0ff" stroke-width="2.800"/><rect x="6" y="13.500" width="20" height="14" rx="3.500" fill="#ffc93c" stroke="#100d2e" stroke-width="1.700"/><path d="M16 18.500v4" stroke="#100d2e" stroke-width="3" stroke-linecap="round"/></svg><span>Admin</span>';b.onclick=()=>location.href='admin/';$('tabs').append(b);$('tabs').classList.add('seis');const d=document.createElement('script');d.src='dev.js';document.head.append(d)}
+ const livre=()=>mode=='menu'&&!online()&&!N.room&&$('loot').hidden&&$('mis').hidden,texto=()=>[String(ORD.aviso||'').slice(0,200),ORD.dobro>Date.now()/1000?'Recompensas a dobrar até '+new Date(ORD.dobro*1000).toLocaleString('pt-PT',{weekday:'long',hour:'2-digit',minute:'2-digit'})+'.':''].filter(Boolean).join('\n');
+ let visto='';try{visto=localStorage.getItem('arena-aviso')||''}catch(e){}const aviso=()=>{const t=texto();av.firstChild.textContent=t;av.hidden=mode!='menu'||!t||t==visto};av.lastChild.onclick=()=>{visto=texto();try{localStorage.setItem('arena-aviso',visto)}catch(e){}aviso()};
+ const show2=show;show=function(m){show2(m);aviso()};let room=null,net=null,fecha=0,meu='';const got=()=>{novOrd();aviso();if(room)put({aj:AJ})};
+ setInterval(()=>{const r=N.room;if(r!==room){room=r;if(r)put({aj:AJ})}},500);
+ const liga=async()=>{if(document.hidden||!window.ORDENS)return;clearTimeout(fecha);fecha=setTimeout(()=>{if(net){net.close();net=null}},25000);if(!net){net=1;net=await ORDENS.canal(got).catch(()=>null)}};
+ const novo=async()=>{if(document.hidden)return;try{const d=await(await fetch('versao.json',{cache:'no-store'})).json();if(!meu){meu=d.site;vt.textContent='Versão '+d.nome}else if(d.site!=meu&&livre())location.reload()}catch(e){}};
+ const sc=document.createElement('script');sc.src='ordens.js';sc.onload=()=>{got();liga();novo()};document.head.append(sc);setInterval(()=>{liga();novo()},6e5);document.addEventListener('visibilitychange',()=>setTimeout(()=>{liga();novo()},300))}
 if(!nat&&'serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 </script>
